@@ -8,6 +8,8 @@ release.properties
 
 # IDE
 .idea/
+.run/
+.cursor/
 *.iml
 .vscode/
 .classpath
