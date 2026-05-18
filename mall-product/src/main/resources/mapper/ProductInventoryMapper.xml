@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlinemall.product.mapper.ProductInventoryMapper">
+
+    <insert id="upsertAvailable">
+        INSERT INTO mall_product_inventory (product_id, available_quantity, locked_quantity)
+        VALUES (#{productId}, #{availableQuantity}, 0)
+        ON DUPLICATE KEY UPDATE available_quantity = VALUES(available_quantity)
+    </insert>
+
+    <update id="decreaseAvailable">
+        UPDATE mall_product_inventory
+        SET available_quantity = available_quantity - #{quantity}
+        WHERE product_id = #{productId}
+          AND available_quantity >= #{quantity}
+    </update>
+</mapper>

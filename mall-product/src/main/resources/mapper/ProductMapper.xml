@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlinemall.product.mapper.ProductMapper">
+
+    <resultMap id="ProductMap" type="com.onlinemall.product.entity.Product">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="price" column="price"/>
+        <result property="tag" column="tag"/>
+        <result property="categoryPath" column="category_path"/>
+        <result property="salesCount" column="sales_count"/>
+        <result property="ratingPercent" column="rating_percent"/>
+        <result property="selfOperated" column="self_operated"/>
+        <result property="logisticsBadge" column="logistics_badge"/>
+        <result property="promoLine" column="promo_line"/>
+        <result property="footerPromo" column="footer_promo"/>
+        <result property="coverClass" column="cover_class"/>
+        <result property="coverImage" column="cover_image"/>
+        <result property="stock" column="stock"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="ProductSelectCols">
+        p.id,
+        p.name,
+        p.price,
+        p.tag,
+        COALESCE(pr.category_path, '') AS category_path,
+        COALESCE(pr.sales_count, 0) AS sales_count,
+        COALESCE(pr.rating_percent, 99) AS rating_percent,
+        COALESCE(pr.self_operated, 0) AS self_operated,
+        COALESCE(pr.logistics_badge, 0) AS logistics_badge,
+        COALESCE(pr.promo_line, '') AS promo_line,
+        COALESCE(pr.footer_promo, '') AS footer_promo,
+        p.cover_class,
+        p.cover_image,
+        p.status,
+        p.created_at,
+        p.updated_at,
+        COALESCE(i.available_quantity, 0) AS stock
+    </sql>
+
+    <select id="selectOnShelf" resultMap="ProductMap">
+        SELECT
+        <include refid="ProductSelectCols"/>
+        FROM mall_product p
+        LEFT JOIN mall_product_profile pr ON pr.product_id = p.id
+        LEFT JOIN mall_product_inventory i ON i.product_id = p.id
+        WHERE p.status = 1
+        ORDER BY p.id ASC
+    </select>
+
+    <select id="selectById" resultMap="ProductMap">
+        SELECT
+        <include refid="ProductSelectCols"/>
+        FROM mall_product p
+        LEFT JOIN mall_product_profile pr ON pr.product_id = p.id
+        LEFT JOIN mall_product_inventory i ON i.product_id = p.id
+        WHERE p.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO mall_product (name, price, tag, cover_class, cover_image, status)
+        VALUES (#{name}, #{price}, #{tag}, #{coverClass}, #{coverImage}, #{status})
+    </insert>
+
+    <update id="updateById">
+        UPDATE mall_product
+        SET name = #{name},
+            price = #{price},
+            tag = #{tag},
+            cover_class = #{coverClass},
+            cover_image = #{coverImage},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM mall_product WHERE id = #{id}
+    </delete>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM mall_product
+    </select>
+
+    <select id="selectAllOrderByIdDesc" resultMap="ProductMap">
+        SELECT
+        <include refid="ProductSelectCols"/>
+        FROM mall_product p
+        LEFT JOIN mall_product_profile pr ON pr.product_id = p.id
+        LEFT JOIN mall_product_inventory i ON i.product_id = p.id
+        ORDER BY p.id DESC
+    </select>
+</mapper>

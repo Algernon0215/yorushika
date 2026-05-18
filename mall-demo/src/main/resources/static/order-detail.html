@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>订单详情 · OnlineMall</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="od-body">
+    <header class="od-topbar">
+      <a href="user-center.html#orders" class="od-back" aria-label="返回订单列表">‹</a>
+      <h1 class="od-title" id="od-title">订单详情</h1>
+      <span class="od-topbar-spacer"></span>
+    </header>
+
+    <main class="od-main">
+      <p id="od-msg" class="od-msg" role="alert" hidden></p>
+      <div id="od-loading" class="od-loading">加载中…</div>
+      <div id="od-root" class="od-root" hidden></div>
+    </main>
+
+    <script src="/js/order-detail.js" defer></script>
+  </body>
+</html>

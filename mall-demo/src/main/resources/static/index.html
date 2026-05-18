@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <meta name="mall-index-path" content="index.html" />
+    <title>OnlineMall · 热卖推荐</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="jd-body">
+    <header class="site-header jd-site-header">
+      <div class="header-inner jd-header-row1">
+        <a href="/" class="logo jd-logo">Online<span>Mall</span></a>
+        <div class="jd-search-block">
+          <div class="jd-search-field-wrap">
+            <div class="jd-search-inner">
+              <label for="q" class="visually-hidden">搜索</label>
+              <input id="q" type="search" placeholder="搜索商品、品牌…" autocomplete="off" />
+              <button type="button" id="btn-search" class="jd-search-btn">搜索</button>
+            </div>
+            <div id="search-suggest" class="jd-search-suggest" hidden role="listbox" aria-label="搜索建议"></div>
+          </div>
+          <div id="hot-keywords" class="jd-hot-keys" aria-label="热门搜索"></div>
+        </div>
+        <div class="header-actions">
+          <a href="login.html" id="btn-login" class="btn btn-ghost">登录</a>
+          <div id="user-menu-wrap" class="user-menu-wrap" hidden>
+            <div class="user-menu">
+              <a
+                href="user-center.html"
+                class="user-menu-trigger"
+                id="user-menu-trigger"
+                aria-label="进入用户中心"
+                aria-controls="user-menu-dropdown"
+              >
+                <span class="user-avatar user-avatar-sm" id="user-avatar-sm" aria-hidden="true"></span>
+                <span class="user-menu-trigger-name" id="user-menu-trigger-name"></span>
+                <span class="user-chevron" aria-hidden="true"></span>
+              </a>
+              <div class="user-menu-dropdown" id="user-menu-dropdown" role="region" aria-label="账户概要">
+                <div class="user-menu-dropdown-inner">
+                  <div class="user-menu-head">
+                    <div class="user-menu-head-left">
+                      <span class="user-avatar user-avatar-lg" id="user-avatar-lg" aria-hidden="true"></span>
+                      <span class="user-badge-demo">演示</span>
+                    </div>
+                    <button type="button" class="user-menu-logout" id="btn-logout">退出</button>
+                  </div>
+                  <p class="user-menu-display-name" id="user-display-name"></p>
+                  <p class="user-menu-hint">当前为演示环境</p>
+                  <a href="user-center.html" class="user-menu-center-link">用户中心 ›</a>
+                  <div class="user-menu-perks" aria-label="权益入口">
+                    <span class="user-perk">
+                      <span class="user-perk-icon">试</span>
+                      <span class="user-perk-label">免费试用</span>
+                    </span>
+                    <span class="user-perk">
+                      <span class="user-perk-icon user-perk-ship">运</span>
+                      <span class="user-perk-label">运费减免</span>
+                    </span>
+                    <span class="user-perk">
+                      <span class="user-perk-icon user-perk-bday">礼</span>
+                      <span class="user-perk-label">生日特权</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btn-cart" class="btn jd-cart-btn">购物车</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="jd-page">
+      <div class="jd-mall-wrap">
+        <p id="load-status" class="status-bar jd-status" role="status"></p>
+        <div class="jd-three-col">
+          <aside id="jd-nav" class="jd-nav" aria-label="商品分类"></aside>
+          <div class="jd-carousel-wrap">
+            <div id="jd-slides" class="jd-slides" aria-roledescription="carousel"></div>
+            <button type="button" id="jd-carousel-prev" class="jd-carousel-nav jd-carousel-prev" aria-label="上一张" disabled>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" id="jd-carousel-next" class="jd-carousel-nav jd-carousel-next" aria-label="下一张" disabled>
+              <span aria-hidden="true">›</span>
+            </button>
+            <div id="jd-dots" class="jd-dots" role="tablist" aria-label="轮播图"></div>
+          </div>
+          <aside id="jd-promos" class="jd-promos" aria-label="促销位"></aside>
+        </div>
+      </div>
+
+      <section class="section jd-rec" aria-labelledby="sec-rec">
+        <div class="section-head jd-rec-head">
+          <h2 id="sec-rec"><span class="jd-rec-icon" aria-hidden="true"></span>为您推荐</h2>
+          <span class="jd-rec-sub">数据来自 mall-product · GET /api/product/home</span>
+        </div>
+        <div id="product-grid" class="product-grid jd-product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 在线商城演示 · 布局参考电商热卖页（非京东官方）</p>
+    </footer>
+
+    <style>
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <script src="/js/mall.js?v=suggest3" defer></script>
+  </body>
+</html>

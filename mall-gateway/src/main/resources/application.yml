@@ -1,0 +1,105 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+# 与 mall-demo / mall-auth / mall-cart / mall-product / mall-payment 一致；本机全 Docker 可改为 127.0.0.1
+# 经网关访问前端时，可将 index.html 中 meta mall-auth-base 设为 http://localhost:8080
+spring:
+  application:
+    name: mall-gateway
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+    gateway:
+      # 网关与下游（如 mall-auth）同时写 CORS 时，浏览器会报 ACAO 多值；统一去重保留第一条
+      default-filters:
+        - name: DedupeResponseHeader
+          args:
+            name: Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            strategy: RETAIN_FIRST
+      routes:
+        - id: mall-auth-route
+          uri: lb://mall-auth
+          predicates:
+            - Path=/auth/**
+        - id: mall-cart-route
+          uri: lb://mall-cart
+          predicates:
+            - Path=/api/cart/**
+        - id: mall-product-route
+          uri: lb://mall-product
+          predicates:
+            - Path=/api/product/**
+        - id: mall-payment-route
+          uri: lb://mall-payment
+          predicates:
+            - Path=/api/payment/**
+        # 地址：显式写出根路径与子路径，避免个别环境下仅 /** 未命中 /api/address 时落到 mall-demo 出现 HTTP 404
+        - id: mall-address-route
+          uri: lb://mall-address
+          predicates:
+            - Path=/api/address,/api/address/**
+        - id: mall-search-route
+          uri: lb://mall-search
+          predicates:
+            - Path=/api/search/**
+        - id: mall-demo-route
+          uri: lb://mall-demo
+          predicates:
+            - Path=/**
+
+# 跨域由 GatewayCorsConfig（CorsWebFilter）统一处理
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"
+  gateway:
+    security:
+      jwt-check-enabled: true
+      permit-patterns:
+        - /auth/login
+        - /auth/register
+        - /
+        - /index.html
+        - /login.html
+        - /register.html
+        - /cart.html
+        - /product-detail.html
+        - /user-center.html
+        - /user-address-add.html
+        - /user-address-edit.html
+        - /order-confirm.html
+        - /payment-success.html
+        - /css/**
+        - /js/**
+        - /favicon.ico
+        - /piture/**
+        - /api/demo/ping
+        # 商品浏览：无需登录即可拉列表/详情（管理端 /api/product/admin、内部 /api/product/internal 仍须鉴权）
+        - /api/product/products
+        - /api/product/products/**
+        - /api/product/home
+        - /api/search/products
+        - /api/search/products/**
+        - /api/search/suggest
+        - /api/search/suggest/**
+
+# 仅 actuator；业务 API 必须走上面 server.port（8080）。误用 9000 调 /api/** 会得到 404。
+management:
+  server:
+    port: 9000
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: INFO
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"

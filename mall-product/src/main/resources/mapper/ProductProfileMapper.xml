@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlinemall.product.mapper.ProductProfileMapper">
+
+    <insert id="upsertProfile">
+        INSERT INTO mall_product_profile (product_id, category_path, sales_count, rating_percent, self_operated,
+                                          logistics_badge, promo_line, footer_promo)
+        VALUES (#{id}, #{categoryPath}, #{salesCount}, #{ratingPercent}, #{selfOperated},
+                #{logisticsBadge}, #{promoLine}, #{footerPromo})
+        ON DUPLICATE KEY UPDATE
+            category_path = VALUES(category_path),
+            sales_count = VALUES(sales_count),
+            rating_percent = VALUES(rating_percent),
+            self_operated = VALUES(self_operated),
+            logistics_badge = VALUES(logistics_badge),
+            promo_line = VALUES(promo_line),
+            footer_promo = VALUES(footer_promo),
+            updated_at = CURRENT_TIMESTAMP
+    </insert>
+</mapper>

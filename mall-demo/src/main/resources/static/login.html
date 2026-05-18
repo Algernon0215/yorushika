@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <!-- 登录成功后跳转的首页路径（与部署根路径一致） -->
+    <meta name="mall-index-path" content="index.html" />
+    <title>登录 · 在线商城演示</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="login-body">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Online<span>Mall</span></a>
+        <div class="header-actions">
+          <a href="index.html" class="btn btn-ghost">返回首页</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-card auth-dialog-inner">
+        <h1 class="login-title">账号登录</h1>
+        <p class="auth-hint">默认账号见 mall-auth 启动日志（一般为 admin / 123456）。</p>
+        <label class="auth-field">
+          <span>用户名</span>
+          <input id="login-username" type="text" autocomplete="username" autofocus />
+        </label>
+        <label class="auth-field">
+          <span>密码</span>
+          <input id="login-password" type="password" autocomplete="current-password" />
+        </label>
+        <p id="login-msg" class="login-msg" role="alert"></p>
+        <div class="auth-actions auth-actions-login">
+          <a href="register.html" class="btn btn-text-auth">注册</a>
+          <button type="button" id="login-submit" class="btn btn-primary">登录</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/login.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: mall-product
+
+  datasource:
+    # 独立库 mall_product，与 mall-auth 使用的 mall 库分离
+    url: jdbc:mysql://192.168.23.128:3306/mall_product?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+    alibaba:
+      seata:
+        tx-service-group: online-mall-tx-group
+
+seata:
+  enabled: true
+  application-id: ${spring.application.name}
+  tx-service-group: online-mall-tx-group
+  data-source-proxy-mode: AT
+  registry:
+    type: file
+  config:
+    type: file
+  service:
+    vgroup-mapping:
+      online-mall-tx-group: default
+    grouplist:
+      # 可通过环境变量 SEATA_SERVER 覆盖，如本机 Docker：127.0.0.1:8091
+      default: ${SEATA_SERVER:192.168.23.128:8091}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 管理端写接口需在请求头携带：X-Product-Admin: <与下方一致>
+# 内部扣库存 POST /api/product/internal/inventory/decrease 须携带：X-Mall-Product-Internal: <与 mall-payment 一致>
+mall:
+  product:
+    admin-secret: "online-mall-product-admin-secret-change-me!!"
+    internal-inventory-secret: "online-mall-internal-inventory-secret-change-me!!"
+
+# mall-logging：一行访问日志 logger=com.onlinemall.logging.ACCESS；控制台带上 traceId（MDC）
+logging:
+  level:
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

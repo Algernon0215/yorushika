@@ -1,0 +1,73 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: mall-payment
+
+  datasource:
+    url: jdbc:mysql://192.168.23.128:3306/mall_payment?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+    alibaba:
+      seata:
+        tx-service-group: online-mall-tx-group
+
+  rabbitmq:
+    host: 192.168.23.128
+    port: 5672
+    username: guest
+    password: guest
+
+# Seata AT：TC 默认 8091；须先在 mall_payment、mall_product 库执行 sql/seata_undo_log.sql
+seata:
+  enabled: true
+  application-id: ${spring.application.name}
+  tx-service-group: online-mall-tx-group
+  data-source-proxy-mode: AT
+  registry:
+    type: file
+  config:
+    type: file
+  service:
+    vgroup-mapping:
+      online-mall-tx-group: default
+    grouplist:
+      default: ${SEATA_SERVER:192.168.23.128:8091}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 须与 mall-auth、mall-gateway、mall-cart 中 mall.jwt.secret 完全一致
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"
+  payment:
+    # 与 mall-product 的 mall.product.internal-inventory-secret 一致（请求头 X-Mall-Product-Internal）
+    product-internal-secret: "online-mall-internal-inventory-secret-change-me!!"
+    # 待支付单未付款超时关单（RabbitMQ 消息 TTL + 死信队列）；当前 15 秒便于联调；0 表示不发送超时消息；生产可改为 300000（5 分钟）
+    order-pending-ttl-ms: 15000
+
+# mall-logging：一行访问日志 logger=com.onlinemall.logging.ACCESS；控制台带上 traceId（MDC）
+logging:
+  level:
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

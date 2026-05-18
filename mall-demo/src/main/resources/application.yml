@@ -1,0 +1,56 @@
+server:
+  port: 8081
+
+# Windows 本机跑应用，中间件在 Linux Docker（192.168.23.128）；若 IP 变更可全局替换
+
+spring:
+  application:
+    name: mall-demo
+
+  datasource:
+    url: jdbc:mysql://192.168.23.128:3306/mall?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data:
+    redis:
+      host: 192.168.23.128
+      port: 6380
+      password: "123456"
+
+  rabbitmq:
+    host: 192.168.23.128
+    port: 5672
+    username: guest
+    password: guest
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 商品图物理目录（与库中 /piture/{id}.jpg 对应；Linux 可改为 file:/data/mall-piture/）
+mall:
+  demo:
+    piture-images-location: file:F:/java/online-mall/piture/
+
+# mall-logging：一行访问日志 logger=com.onlinemall.logging.ACCESS；控制台带上 traceId（MDC）
+logging:
+  level:
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

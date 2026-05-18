@@ -1,0 +1,46 @@
+server:
+  port: 8083
+
+# 与 mall-demo 使用同一 Redis 时，购物车 key 仍为 mall:cart:{userId}，数据可无缝衔接
+
+spring:
+  application:
+    name: mall-cart
+
+  data:
+    redis:
+      host: 192.168.23.128
+      port: 6380
+      password: "123456"
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+
+  rabbitmq:
+    host: 192.168.23.128
+    port: 5672
+    username: guest
+    password: guest
+
+# mall-logging：一行访问日志 logger=com.onlinemall.logging.ACCESS；控制台带上 traceId（MDC）
+logging:
+  level:
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# 须与 mall-auth、mall-gateway 中 mall.jwt.secret 完全一致
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"

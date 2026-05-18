@@ -1,0 +1,37 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: mall-search
+
+  elasticsearch:
+    uris: http://192.168.23.128:9200
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"
+
+  search:
+    # 与 mall-product 的 mall.product.internal-inventory-secret 一致（Feign 请求头 X-Mall-Product-Internal）
+    product-internal-secret: "online-mall-internal-inventory-secret-change-me!!"
+    # 管理端 POST /api/search/admin/reindex 请求头 X-Mall-Search-Admin
+    admin-secret: "online-mall-search-admin-secret-change-me!!"
+    product-index: mall-products
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    com.onlinemall.search: INFO

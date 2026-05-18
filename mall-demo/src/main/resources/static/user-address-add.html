@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>新增收货地址 · OnlineMall</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="jd-body uc-body">
+    <header class="site-header jd-site-header">
+      <div class="header-inner jd-header-row1 uc-header-row">
+        <a href="index.html" class="logo jd-logo">Online<span>Mall</span></a>
+        <nav class="uc-top-nav" aria-label="快捷导航">
+          <a href="index.html">首页</a>
+          <a href="cart.html">购物车</a>
+          <a href="user-center.html#address">用户中心</a>
+        </nav>
+        <div class="header-actions uc-header-actions">
+          <span class="uc-header-user" id="uaa-header-brief" aria-live="polite"></span>
+          <button type="button" id="uaa-btn-logout" class="btn btn-ghost" hidden>退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="jd-page uc-page">
+      <div class="uc-layout ua-add-page">
+        <div class="uc-content ua-add-card">
+          <p class="ua-add-back">
+            <a href="user-center.html#address" class="btn btn-ghost">‹ 返回地址列表</a>
+          </p>
+          <h1 class="uc-panel-title">新增收货地址</h1>
+          <p class="uc-panel-desc">保存后将写入 <strong>mall-address</strong>，可在购物车下单时使用。</p>
+          <p id="uaa-msg" class="uc-orders-status" role="status" hidden></p>
+          <form id="uaa-form" class="uc-address-form">
+            <div class="uc-form-grid">
+              <label>收货人 <input name="receiverName" type="text" required maxlength="64" /></label>
+              <label>手机 <input name="phone" type="text" required maxlength="20" /></label>
+              <label>省 <input name="province" type="text" required maxlength="32" /></label>
+              <label>市 <input name="city" type="text" required maxlength="32" /></label>
+              <label>区 <input name="district" type="text" required maxlength="32" /></label>
+              <label class="uc-form-span2">详细地址 <input name="detailLine" type="text" required maxlength="255" /></label>
+              <label class="uc-form-span2"><input name="defaultAddress" type="checkbox" /> 设为默认地址</label>
+            </div>
+            <div class="ua-add-actions">
+              <button type="submit" class="btn btn-primary">保存地址</button>
+              <a href="user-center.html#address" class="btn btn-ghost">取消</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 在线商城演示 · 新增地址</p>
+    </footer>
+
+    <script src="/js/user-address-add.js" defer></script>
+  </body>
+</html>

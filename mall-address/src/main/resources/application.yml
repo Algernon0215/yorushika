@@ -1,0 +1,38 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: mall-address
+
+  datasource:
+    url: jdbc:mysql://192.168.23.128:3306/mall_address?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# 请求进入 Controller 会打 INFO；数据库异常在 AddressGlobalExceptionHandler 打 ERROR
+logging:
+  level:
+    root: INFO
+    com.onlinemall.address: INFO

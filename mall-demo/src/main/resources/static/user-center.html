@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <!-- API 基址须为「网关」端口（默认 8080）。从 nginx 同源端口访问时：要么填 http://localhost:8080，要么留空 meta 的 content 走相对路径 /api（需 nginx 把 /api、/auth 反代到网关）。填错端口会 HTTP 404。 -->
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>用户中心 · OnlineMall</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="jd-body uc-body">
+    <header class="site-header jd-site-header">
+      <div class="header-inner jd-header-row1 uc-header-row">
+        <a href="index.html" class="logo jd-logo">Online<span>Mall</span></a>
+        <nav class="uc-top-nav" aria-label="快捷导航">
+          <a href="index.html">首页</a>
+          <a href="cart.html">购物车</a>
+        </nav>
+        <div class="header-actions uc-header-actions">
+          <span class="uc-header-user" id="uc-header-brief" aria-live="polite"></span>
+          <button type="button" id="uc-btn-logout" class="btn btn-ghost" hidden>退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="jd-page uc-page">
+      <div class="uc-layout">
+        <aside class="uc-side" aria-label="用户中心导航">
+          <div class="uc-side-title">用户中心</div>
+          <nav class="uc-nav" id="uc-nav">
+            <a href="#orders" class="uc-nav-item is-active" data-panel="orders">订单中心</a>
+            <a href="#account" class="uc-nav-item" data-panel="account">账户设置</a>
+            <a href="#address" class="uc-nav-item" data-panel="address">地址</a>
+            <a href="#favorites" class="uc-nav-item" data-panel="favorites">足迹收藏</a>
+          </nav>
+        </aside>
+        <div class="uc-content">
+            <section id="uc-panel-orders" class="uc-panel is-active" aria-labelledby="uc-h-orders">
+            <h1 id="uc-h-orders" class="jd-order-page-title">我的订单</h1>
+            <nav class="jd-order-tabs" id="jd-order-tabs" aria-label="订单筛选">
+              <button type="button" class="jd-order-tab is-active" data-order-tab="all">全部订单</button>
+              <button type="button" class="jd-order-tab" data-order-tab="pending">待付款</button>
+              <button type="button" class="jd-order-tab" data-order-tab="paid">已完成</button>
+              <button type="button" class="jd-order-tab" data-order-tab="review">
+                待评价<span class="jd-order-tab-badge" aria-label="演示角标">21</span>
+              </button>
+              <a href="#" class="jd-order-recycle" id="jd-order-recycle" title="演示">订单回收站</a>
+            </nav>
+            <div class="jd-order-toolbar">
+              <div class="jd-order-toolbar-left">
+                <label class="jd-order-sr-only" for="jd-order-months">时间范围</label>
+                <select id="jd-order-months" class="jd-order-select" aria-label="下单时间范围">
+                  <option value="3" selected>近三个月订单</option>
+                  <option value="12">近一年订单</option>
+                  <option value="0">全部时间</option>
+                </select>
+              </div>
+              <div class="jd-order-toolbar-right">
+                <input
+                  type="search"
+                  id="jd-order-search"
+                  class="jd-order-search-input"
+                  placeholder="商品名称/商品编号/订单号"
+                  autocomplete="off"
+                />
+                <button type="button" class="jd-order-search-btn" id="jd-order-search-btn" aria-label="搜索">🔍</button>
+                <button type="button" class="jd-order-adv-btn" disabled title="演示未开放">高级 ▾</button>
+              </div>
+            </div>
+            <div class="jd-order-colhead" aria-hidden="true">
+              <span class="jd-order-col jd-order-col--goods">订单详情</span>
+              <span class="jd-order-col jd-order-col--recv">收货人</span>
+              <span class="jd-order-col jd-order-col--amt">金额</span>
+              <span class="jd-order-col jd-order-col--st">
+                <label class="jd-order-sr-only" for="jd-order-status-filter">状态</label>
+                <select id="jd-order-status-filter" class="jd-order-select jd-order-select--inline" disabled aria-label="状态（演示固定为全部）">
+                  <option>全部状态</option>
+                </select>
+              </span>
+              <span class="jd-order-col jd-order-col--act">操作</span>
+            </div>
+            <p id="uc-orders-status" class="jd-order-status-line" role="status"></p>
+            <div id="uc-orders-list" class="jd-order-list" aria-live="polite"></div>
+            <div id="jd-order-pagination" class="jd-order-pagination" hidden></div>
+          </section>
+
+          <section id="uc-panel-account" class="uc-panel" hidden aria-labelledby="uc-h-account">
+            <h1 id="uc-h-account" class="uc-panel-title">账户设置</h1>
+            <p class="uc-panel-desc">管理登录名、昵称等账户信息（演示数据）。</p>
+            <div class="uc-card">
+              <dl class="uc-dl">
+                <dt>用户名</dt>
+                <dd id="uc-account-username">—</dd>
+                <dt>昵称</dt>
+                <dd id="uc-account-nickname">—</dd>
+                <dt>用户 ID</dt>
+                <dd id="uc-account-userid">—</dd>
+                <dt>角色</dt>
+                <dd id="uc-account-role">—</dd>
+              </dl>
+              <p class="uc-muted">完整资料修改需后端接口支持，当前页展示 <code>/auth/me</code> 返回信息。</p>
+            </div>
+          </section>
+
+          <section id="uc-panel-address" class="uc-panel" hidden aria-labelledby="uc-h-address">
+            <h1 id="uc-h-address" class="uc-panel-title jd-ship-addr-page-title">收货地址管理</h1>
+            <p class="uc-panel-desc jd-ship-addr-lead">
+              数据来自 <strong>mall-address</strong>；下单时 mall-payment 会拉取默认地址写入支付单。
+            </p>
+            <div class="jd-ship-addr-toolbar">
+              <a href="user-address-add.html" class="jd-ship-addr-add-btn">新增收货地址</a>
+              <p id="uc-address-status" class="jd-ship-addr-counter" role="status"></p>
+            </div>
+            <div id="uc-address-list" class="jd-ship-addr-list" aria-live="polite"></div>
+            <div class="jd-ship-addr-toolbar jd-ship-addr-toolbar--bottom">
+              <a href="user-address-add.html" class="jd-ship-addr-add-btn">新增收货地址</a>
+            </div>
+          </section>
+
+          <section id="uc-panel-favorites" class="uc-panel" hidden aria-labelledby="uc-h-favorites">
+            <h1 id="uc-h-favorites" class="uc-panel-title">足迹收藏</h1>
+            <p class="uc-panel-desc">浏览足迹与商品收藏（演示占位）。</p>
+            <div class="uc-placeholder">
+              <p>暂无收藏数据。去 <a href="index.html">首页</a> 逛逛并收藏心仪商品吧。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 在线商城演示 · 用户中心</p>
+    </footer>
+
+    <script src="/js/user-center.js" defer></script>
+  </body>
+</html>

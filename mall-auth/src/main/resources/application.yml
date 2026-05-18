@@ -1,0 +1,59 @@
+server:
+  port: 8082
+
+# 与 mall-demo 一致：Windows 连 Linux Docker 时改为 192.168.23.128；本机全 Docker 可用 127.0.0.1
+
+spring:
+  application:
+    name: mall-auth
+
+  datasource:
+    url: jdbc:mysql://192.168.23.128:3306/mall?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.23.128:8848
+        fail-fast: false
+
+  data:
+    redis:
+      host: 192.168.23.128
+      port: 6380
+      password: "123456"
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+mall:
+  jwt:
+    secret: "online-mall-jwt-secret-change-me-in-production-32bytes!!"
+    access-token-validity-seconds: 86400
+  auth:
+    redis:
+      # 登录成功写入 Redis：键 mall:auth:login:{userId}，值为 LoginResponse JSON，TTL=access-token 有效期
+      save-login-session: true
+      login-session-key-prefix: "mall:auth:login:"
+      # 注册成功：键 mall:auth:register:{userId}，值为 RegisteredUserSnapshot JSON
+      save-registration-snapshot: true
+      registration-snapshot-key-prefix: "mall:auth:register:"
+      registration-snapshot-ttl-seconds: 2592000
+
+# mall-logging：一行访问日志 logger=com.onlinemall.logging.ACCESS；控制台带上 traceId（MDC）
+logging:
+  level:
+    root: INFO
+    com.onlinemall: INFO
+    com.onlinemall.logging.ACCESS: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{traceId:-}] %40.40logger{39} : %m%n%wEx"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

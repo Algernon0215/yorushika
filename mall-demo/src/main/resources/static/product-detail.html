@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>商品详情 · 在线商城演示</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="pd-body">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Online<span>Mall</span></a>
+        <nav class="nav-main" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="index.html#sec-products">热门推荐</a>
+        </nav>
+        <div class="header-actions">
+          <a href="cart.html" class="btn btn-primary">购物车</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pd-main">
+      <nav class="pd-breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a>
+        <span class="pd-bc-sep">/</span>
+        <a href="index.html#sec-products">商品</a>
+        <span class="pd-bc-sep">/</span>
+        <span id="pd-bc-title">详情</span>
+      </nav>
+
+      <p id="pd-status" class="status-bar" role="status"></p>
+
+      <div id="pd-root" class="pd-root" hidden>
+        <div class="pd-gallery">
+          <div class="pd-gallery-main">
+            <img id="pd-main-img" src="" alt="" />
+          </div>
+          <div id="pd-thumbs" class="pd-thumbs" role="tablist" aria-label="商品图"></div>
+        </div>
+
+        <div class="pd-info">
+          <h1 id="pd-title" class="pd-title"></h1>
+          <div class="pd-price-row">
+            <span class="pd-price-label">商城价</span>
+            <span class="pd-price">¥<span id="pd-price"></span></span>
+            <span id="pd-tag" class="pd-tag-pill"></span>
+          </div>
+          <p class="pd-row">
+            <span class="pd-label">库存</span>
+            <span id="pd-stock"></span>
+          </p>
+          <p class="pd-row pd-muted">
+            <span class="pd-label">配送</span>
+            <span>演示环境 · 具体运费与时效以后端物流服务为准</span>
+          </p>
+          <div class="pd-qty-row">
+            <span class="pd-label">数量</span>
+            <div class="pd-qty">
+              <button type="button" id="pd-qty-minus" class="pd-qty-btn" aria-label="减少">−</button>
+              <input id="pd-qty" type="number" min="1" value="1" readonly />
+              <button type="button" id="pd-qty-plus" class="pd-qty-btn" aria-label="增加">+</button>
+            </div>
+          </div>
+          <div class="pd-actions">
+            <button type="button" id="pd-add-cart" class="btn btn-ghost pd-btn-cart">加入购物车</button>
+            <button type="button" id="pd-buy-now" class="btn btn-primary pd-btn-buy">立即购买</button>
+          </div>
+          <p class="pd-hint">商品数据来自 <strong>mall-product</strong>（经网关），评价/店铺等扩展能力由独立微服务提供时可再接 Tab 数据。</p>
+        </div>
+      </div>
+    </main>
+
+    <section class="pd-tabs-wrap">
+      <div class="pd-tabs" role="tablist">
+        <button type="button" class="pd-tab pd-tab-active" data-tab="detail" role="tab" aria-selected="true">商品详情</button>
+        <button type="button" class="pd-tab" data-tab="review" role="tab" aria-selected="false">评价（演示占位）</button>
+      </div>
+      <div id="pd-panel-detail" class="pd-panel" role="tabpanel">
+        <p id="pd-desc" class="pd-desc"></p>
+      </div>
+      <div id="pd-panel-review" class="pd-panel pd-panel-hidden" role="tabpanel" hidden>
+        <p class="pd-muted">评价服务未接入时显示占位；可后续对接独立评价微服务。</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 在线商城演示 · 商品详情（C 端接口：<code>/api/product/products/{id}</code>）</p>
+    </footer>
+
+    <script src="/js/product-detail.js" defer></script>
+  </body>
+</html>

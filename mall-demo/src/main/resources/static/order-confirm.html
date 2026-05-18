@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>确认订单 · OnlineMall</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="oc-body">
+    <header class="oc-topbar">
+      <a href="cart.html" class="oc-back" aria-label="返回购物车">‹</a>
+      <h1 class="oc-title">确认订单</h1>
+      <span class="oc-topbar-spacer"></span>
+    </header>
+
+    <main class="oc-main" id="oc-main">
+      <p id="oc-msg" class="oc-msg" role="alert" hidden></p>
+      <div id="oc-loading" class="oc-loading">加载中…</div>
+      <div id="oc-content" class="oc-content" hidden>
+        <section class="oc-card oc-card-addr">
+          <a href="user-center.html#address" class="oc-addr-row">
+            <div class="oc-addr-main">
+              <span id="oc-addr-tag" class="oc-addr-tag" hidden>默认</span>
+              <span id="oc-addr-line1" class="oc-addr-text"></span>
+            </div>
+            <span class="oc-chevron">›</span>
+          </a>
+          <div class="oc-addr-sub">
+            <span id="oc-addr-name"></span>
+            <span id="oc-addr-phone"></span>
+          </div>
+          <div class="oc-delivery-row">
+            <span>快递运输 · 预计明天发货，后天送达</span>
+            <span class="oc-chevron">›</span>
+          </div>
+        </section>
+
+        <section class="oc-card oc-card-plus">
+          <div class="oc-plus-head">
+            <span class="oc-plus-crown" aria-hidden="true">👑</span>
+            <span class="oc-plus-title">PLUS会员</span>
+            <span class="oc-plus-rules">活动规则 ⓘ</span>
+          </div>
+          <p class="oc-plus-desc">开通PLUS会员，本单立享 &gt; 全年无限免邮</p>
+          <div class="oc-plus-price">
+            <span class="oc-plus-yen">¥99/年</span>
+            <span class="oc-plus-radio" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <section class="oc-card oc-card-goods">
+          <div class="oc-shop-name">
+            <span class="oc-shop-icon" aria-hidden="true">🏪</span>
+            OnlineMall 官方旗舰店
+          </div>
+          <div id="oc-lines" class="oc-lines"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="oc-sticky" id="oc-sticky" hidden>
+      <div class="oc-sticky-inner">
+        <div class="oc-total">
+          <span class="oc-total-label">合计：</span>
+          <span id="oc-total-amt" class="oc-total-amt">¥0.00</span>
+        </div>
+        <button type="button" id="oc-btn-pay" class="oc-btn-pay">提交订单</button>
+      </div>
+    </footer>
+
+    <script src="/js/order-confirm.js" defer></script>
+  </body>
+</html>

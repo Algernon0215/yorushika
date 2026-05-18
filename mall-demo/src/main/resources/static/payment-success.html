@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mall-auth-base" content="http://localhost:8082" />
+    <meta name="mall-api-base" content="http://localhost:8080" />
+    <title>支付成功 · OnlineMall</title>
+    <link rel="stylesheet" href="/css/mall.css" />
+  </head>
+  <body class="ps-body">
+    <header class="ps-topbar">
+      <span class="ps-topbar-spacer"></span>
+      <h1 class="ps-title-bar">支付结果</h1>
+      <span class="ps-topbar-spacer"></span>
+    </header>
+
+    <main class="ps-main">
+      <div class="ps-hero">
+        <div class="ps-check" aria-hidden="true">✓</div>
+        <h2 class="ps-headline">支付成功</h2>
+        <p class="ps-sub">感谢您的购买，商家将尽快为您发货</p>
+        <p id="ps-amount-line" class="ps-amount-line" hidden></p>
+      </div>
+
+      <section class="ps-card">
+        <h3 class="ps-card-title">订单信息</h3>
+        <dl class="ps-dl">
+          <div class="ps-dl-row">
+            <dt>支付单号</dt>
+            <dd id="ps-order-id">—</dd>
+          </div>
+          <div class="ps-dl-row">
+            <dt>商户单号</dt>
+            <dd id="ps-out-trade" class="ps-mono">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="ps-actions">
+        <a href="index.html" class="ps-btn ps-btn-ghost">继续逛逛</a>
+        <a href="user-center.html#orders" class="ps-btn ps-btn-primary">查看订单</a>
+      </div>
+    </main>
+
+    <script src="/js/payment-success.js" defer></script>
+  </body>
+</html>
